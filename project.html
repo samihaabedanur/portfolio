@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project — Samiha's Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=DM+Sans:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar drop" id="topbar">
+  <a href="index.html" class="logo"><span class="pix">S</span> Samiha</a>
+  <nav class="topnav" aria-label="Primary" style="display:flex">
+    <a href="index.html#work" class="drop-btn">← All work</a>
+  </nav>
+</header>
+<main id="proj"></main>
+<script src="js/projects.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const id = new URLSearchParams(location.search).get("id");
+  const i = Math.max(0, PROJECTS.findIndex(p => p.id === id)), p = PROJECTS[i];
+  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length], next = PROJECTS[(i + 1) % PROJECTS.length];
+  document.title = p.title + " — Samiha's Portfolio";
+  document.getElementById("proj").innerHTML = `
+    <section class="proj-hero" style="background:${p.palette[0]}">
+      <canvas id="heroPix"></canvas>
+      <div class="container">
+        <p class="pix eyebrow">${CATEGORY_LABELS[p.category]} · ${p.year}</p>
+        <h1>${p.title}</h1><p class="sub">${p.subtitle}</p>
+      </div>
+    </section>
+    <div class="container">
+      <dl class="facts">
+        <div class="glass"><dt>Year</dt><dd>${p.year}</dd></div>
+        <div class="glass"><dt>Location</dt><dd>${p.location}</dd></div>
+        <div class="glass"><dt>Role</dt><dd>${p.role}</dd></div>
+        <div class="glass"><dt>Tools</dt><dd>${p.tools.join(", ")}</dd></div>
+      </dl>
+      <p class="lead" style="max-width:62ch;margin-bottom:1.5rem">${p.summary}</p>
+      <p style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:4rem">${(p.links||[]).map(l => `<a class="drop-btn" href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</p>
+      <div class="proj-body">
+        ${p.sections.map((s, k) => `
+          <section class="proj-sec reveal">
+            <div><p class="pix eyebrow">0${k + 1}</p><h2>${s.heading}</h2><p>${s.text}</p></div>
+            ${s.image ? `<img src="${s.image}" alt="${s.heading}" style="border-radius:22px;width:100%">` : `<div class="img-slot">[image: ${s.heading.toLowerCase()}]</div>`}
+          </section>`).join("")}
+      </div>
+      <nav class="proj-nav">
+        <a class="drop-btn" href="project.html?id=${prev.id}">← ${prev.title}</a>
+        <a class="drop-btn" href="index.html#work">All projects</a>
+        <a class="drop-btn" href="project.html?id=${next.id}">${next.title} →</a>
+      </nav>
+    </div>`;
+  // pixel hero that resolves from big blocks to fine pixels
+  const c = document.getElementById("heroPix"), src = new Image();
+  src.src = p.cover || pixelThumb(p, 96, 54);
+  src.onload = () => {
+    const x = c.getContext("2d"); c.width = 96; c.height = 54; x.imageSmoothingEnabled = false;
+    const steps = reduce ? [1] : [12, 8, 5, 3, 2, 1]; let k = 0;
+    const draw = () => { const f = steps[k], w = Math.ceil(96 / f), h = Math.ceil(54 / f);
+      x.drawImage(src, 0, 0, w, h); x.drawImage(c, 0, 0, w, h, 0, 0, 96, 54);
+      if (++k < steps.length) setTimeout(draw, 110); };
+    draw();
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
