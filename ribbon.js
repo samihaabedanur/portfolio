@@ -36,4 +36,4 @@ window.GALLERY = (sec, list, card) => {
   setInterval(() => { if (!on || !seen || document.hidden || window.WALKING || down || ring.matches(":focus-visible,:has(:focus-visible)") || performance.now() - touched < 6000) return; if (++t >= 7) go(Math.round(pos) + 1); }, 500);
   return { front, cards };
 };
-SITE.front = GALLERY(document.getElementById("work"), SITE.list, p => `<a href="#${p.id}" draggable="false" aria-label="${p.title}, ${p.subtitle}"><img src="images/${p.id}-cover.jpg?v=20261225g" alt="" draggable="false"></a>`).front;
+SITE.front = GALLERY(document.getElementById("work"), SITE.list, p => `<a href="#${p.id}" draggable="false" aria-label="${p.title}, ${p.subtitle}"><img src="images/${p.id}-cover.jpg?v=20261225h" alt="" draggable="false"></a>`).front;

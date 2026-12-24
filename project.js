@@ -8,7 +8,7 @@
 
   /* a project in FEATURE has a page of its own; the others show title, large image, short text with the facts, then the sheets */
   const plain = p => `<header><h1>${p.title}</h1><p class="sub">${p.subtitle}</p></header>
-      <img class="lead1" src="images/${p.id}-cover.jpg?v=20261225g" alt="${p.title}" width="1080" height="900">
+      <img class="lead1" src="images/${p.id}-cover.jpg?v=20261225h" alt="${p.title}" width="1080" height="900">
       <div class="intro rise"><p>${p.summary}</p><dl>${Object.entries(p.facts).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div>
       ${p.text.map(([h, t]) => `<div class="note rise"><h2>${h}</h2><p>${t}</p></div>`).join("")}
       ${Array.from({ length: p.images }, (_, i) => `<img class="sheet rise" src="images/${p.id}-${i + 1}.jpg" alt="${p.title}, sheet ${i + 1}" loading="lazy" width="1800" height="1273">`).join("")}`;

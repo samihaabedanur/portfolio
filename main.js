@@ -36,9 +36,11 @@
 
   /* texts come in softly: paragraphs word by word, everything else in one breath */
   if (!calm) {
-    const eye = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; eye.unobserve(e.target); e.target.classList.add("in"); setTimeout(() => e.target.classList.remove("soft", "words", "in"), 3200); }), { threshold: .12 });
+    const come = e => { e.classList.add("in"); setTimeout(() => e.classList.remove("soft", "words", "in"), 3200); }, eye = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; eye.unobserve(e.target); come(e.target); }), { threshold: .12 });
     for (const e of $$(".about h2,.about .big,.cv h2,.top h2,.lab h2,.lab .big,.contact h2")) { e.innerHTML = e.innerHTML.trim().split(/\s+/).map((w, i) => `<span style="--i:${i}">${w}</span>`).join(" "); e.classList.add("words"); eye.observe(e); }
-    $$(".line,.roles,.see,#more,.contact .big,#social li,.enter").forEach((e, i) => { e.classList.add("soft"); e.style.setProperty("--d", (i % 7) * 90 + "ms"); eye.observe(e); });
+    $$(".line,.roles,.see,#more,.contact .big,#social li,.enter").forEach((e, i) => { e.classList.add("soft"); e.style.setProperty("--d", (i % 7) * 90 + "ms");
+      // the opening texts wait outside the screen, where the observer cannot see them, so they always come by themselves
+      if (e.closest(".hero")) setTimeout(() => come(e), 60); else eye.observe(e); });
   }
 
   /* contact */
